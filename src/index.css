@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-sky: #38BDF8;
+  --color-brand-sky-vivid: #0EA5E9;
+  --color-brand-sky-deep: #0284C7;
+  --color-brand-azure: #2563EB;
+  --color-brand-cyan: #06B6D4;
+  --color-brand-navy: #0B1F3A;
+  --color-brand-navy-soft: #0E3460;
+  --color-brand-ice: #F0F9FF;
+  --color-brand-ice-strong: #E0F2FE;
+  --color-brand-amber: #F59E0B;
+  --color-brand-whatsapp: #10B981;
+  --color-brand-slate: #172B4D;
+  --color-brand-muted: #3F5575;
+  --color-brand-border: #CBE2F7;
+
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    color: var(--color-brand-slate);
+    background-color: #FFFFFF;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid #0EA5E9;
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Luminous Sky-Blue Atmospheric Hero Surface */
+.sky-hero-surface {
+  background:
+    radial-gradient(ellipse 68% 60% at 82% 28%, rgba(56, 189, 248, 0.36) 0%, rgba(56, 189, 248, 0) 68%),
+    radial-gradient(ellipse 52% 55% at 14% 88%, rgba(6, 182, 212, 0.28) 0%, rgba(6, 182, 212, 0) 65%),
+    linear-gradient(125deg, #071E3D 0%, #0A3870 48%, #0284C7 100%);
+}
+
+/* Bright Energetic Sky-Blue Banner Surface */
+.sky-band-surface {
+  background:
+    radial-gradient(circle at 88% 20%, rgba(125, 211, 252, 0.42) 0%, rgba(125, 211, 252, 0) 48%),
+    radial-gradient(circle at 12% 85%, rgba(6, 182, 212, 0.38) 0%, rgba(6, 182, 212, 0) 45%),
+    linear-gradient(115deg, #0369A1 0%, #0284C7 45%, #0EA5E9 82%, #06B6D4 100%);
+}
+
+/* Crisp Soft Sky Card Wash */
+.sky-soft-surface {
+  background:
+    radial-gradient(circle at 95% 8%, rgba(56, 189, 248, 0.16) 0%, rgba(56, 189, 248, 0) 45%),
+    linear-gradient(180deg, #E0F2FE 0%, #F0F9FF 55%, #FFFFFF 100%);
+}
+
+/* Bold Deep Ocean Contrast Band */
+.ocean-contrast-surface {
+  background:
+    radial-gradient(ellipse 55% 65% at 15% 15%, rgba(14, 165, 233, 0.28) 0%, rgba(14, 165, 233, 0) 65%),
+    radial-gradient(ellipse 45% 55% at 92% 88%, rgba(245, 158, 11, 0.16) 0%, rgba(245, 158, 11, 0) 62%),
+    linear-gradient(130deg, #061830 0%, #0B2D59 52%, #07447D 100%);
+}
+
+/* Primary Attention-Grabbing Sky Gradient Button */
+.btn-sky-primary {
+  background: linear-gradient(135deg, #0EA5E9 0%, #0284C7 55%, #2563EB 100%);
+  box-shadow: 0 8px 20px -6px rgba(14, 165, 233, 0.45);
+}
+
+.btn-sky-primary:hover {
+  background: linear-gradient(135deg, #38BDF8 0%, #0EA5E9 55%, #1D4ED8 100%);
+  box-shadow: 0 10px 24px -6px rgba(14, 165, 233, 0.58);
+}
+
+/* Energetic Amber-Gold Accent Button (High-Contrast on Deep Navy/Sky) */
+.btn-amber-cta {
+  background: linear-gradient(135deg, #FBBF24 0%, #F59E0B 60%, #EA580C 100%);
+  box-shadow: 0 8px 22px -6px rgba(245, 158, 11, 0.5);
+}
+
+.btn-amber-cta:hover {
+  background: linear-gradient(135deg, #FCD34D 0%, #FBBF24 60%, #F97316 100%);
+  box-shadow: 0 10px 26px -6px rgba(245, 158, 11, 0.62);
+}
+
+/* Crisp Emerald WhatsApp Action Button */
+.btn-whatsapp {
+  background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+  box-shadow: 0 8px 20px -6px rgba(16, 185, 129, 0.45);
+}
+
+.btn-whatsapp:hover {
+  background: linear-gradient(135deg, #34D399 0%, #059669 100%);
+  box-shadow: 0 10px 24px -6px rgba(16, 185, 129, 0.58);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

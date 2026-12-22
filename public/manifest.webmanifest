@@ -1,0 +1,17 @@
+{
+  "name": "KrishNex Technologies",
+  "short_name": "KrishNex",
+  "description": "IT hardware solutions, laptop & desktop rentals, corporate IT buyback, RAM & SSD trading, used computers, repairs, and networking in Chennai.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#0B1F3A",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

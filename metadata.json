@@ -1,0 +1,6 @@
+{
+  "name": "KrishNex Technologies",
+  "description": "Chennai-based IT hardware solutions provider for laptop & desktop rentals, corporate IT buyback, DDR4/DDR5 RAM & SSD trading, used computer sales, MacBook repairs, and office networking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,4 +1,3 @@
-import { SiteImageKey } from '../config/company';
 import { DivisionId } from './divisions';
 
 export interface ServicePageData {
@@ -6,7 +5,6 @@ export interface ServicePageData {
   title: string;
   shortTitle: string;
   divisionId: DivisionId;
-  imageKey: SiteImageKey;
   seoTitle: string;
   seoDescription: string;
   h1: string;
@@ -33,7 +31,6 @@ export const RENTAL_AND_BUYBACK_SERVICES: ServicePageData[] = [
     title: 'Laptop Rental in Chennai',
     shortTitle: 'Laptop Rental',
     divisionId: 'rentals',
-    imageKey: 'rentalFleet',
     seoTitle: 'Laptop Rental in Chennai – Business & Project Laptops | KrishNex',
     seoDescription:
       'Flexible laptop rental in Chennai for IT teams, startups, onboarding, training, and events. Enquire on WhatsApp for configurations and quotes.',
@@ -90,7 +87,6 @@ export const RENTAL_AND_BUYBACK_SERVICES: ServicePageData[] = [
     title: 'Desktop Rental in Chennai',
     shortTitle: 'Desktop Rental',
     divisionId: 'rentals',
-    imageKey: 'rentalFleet',
     seoTitle: 'Desktop Rental in Chennai – Office PCs & Monitors | KrishNex',
     seoDescription:
       'Rent reliable desktop computers with monitors for offices, BPOs, exam labs, and temporary setups across Chennai. Fast WhatsApp quotations.',
@@ -145,7 +141,6 @@ export const RENTAL_AND_BUYBACK_SERVICES: ServicePageData[] = [
     title: 'MacBook Rental in Chennai',
     shortTitle: 'MacBook Rental',
     divisionId: 'rentals',
-    imageKey: 'heroSuite',
     seoTitle: 'MacBook Rental in Chennai – MacBook Air & Pro | KrishNex',
     seoDescription:
       'Rent Apple MacBook Air and MacBook Pro units in Chennai for iOS development, design sprints, media production, and executive events.',
@@ -200,7 +195,6 @@ export const RENTAL_AND_BUYBACK_SERVICES: ServicePageData[] = [
     title: 'Tiny PC Rental in Chennai',
     shortTitle: 'Tiny PC Rental',
     divisionId: 'rentals',
-    imageKey: 'heroSuite',
     seoTitle: 'Tiny PC & Mini Desktop Rental in Chennai | KrishNex Technologies',
     seoDescription:
       'Compact Tiny PC and mini desktop rentals in Chennai for tight office desks, kiosks, billing counters, and exhibition booths.',
@@ -255,7 +249,6 @@ export const RENTAL_AND_BUYBACK_SERVICES: ServicePageData[] = [
     title: 'Corporate Laptop Rental',
     shortTitle: 'Corporate Rental',
     divisionId: 'rentals',
-    imageKey: 'rentalFleet',
     seoTitle: 'Corporate Laptop Rental Chennai – Onboarding & Enterprise Teams | KrishNex',
     seoDescription:
       'Dedicated corporate laptop rental in Chennai for employee onboarding, contract teams, and project expansions. Tailored quotations via WhatsApp.',
@@ -306,7 +299,6 @@ export const RENTAL_AND_BUYBACK_SERVICES: ServicePageData[] = [
     title: 'Bulk Laptop Rental',
     shortTitle: 'Bulk Rental',
     divisionId: 'rentals',
-    imageKey: 'corporateBuyback',
     seoTitle: 'Bulk Laptop Rental Chennai – Training, Exams & Large Events | KrishNex',
     seoDescription:
       'Bulk laptop rentals in Chennai for corporate training sessions, workshops, campus placements, assessments, and hackathons.',
@@ -357,7 +349,6 @@ export const RENTAL_AND_BUYBACK_SERVICES: ServicePageData[] = [
     title: 'Computer Rental for Offices',
     shortTitle: 'Office Rentals',
     divisionId: 'rentals',
-    imageKey: 'rentalFleet',
     seoTitle: 'Computer Rental for Offices in Chennai – Complete Seat Setup | KrishNex',
     seoDescription:
       'Equip Chennai offices with rented laptops, desktops, tiny PCs, monitors, and networking hardware under flexible business terms.',
@@ -410,7 +401,6 @@ export const RENTAL_AND_BUYBACK_SERVICES: ServicePageData[] = [
     title: 'Corporate Laptop Buyback in Chennai',
     shortTitle: 'Laptop Buyback',
     divisionId: 'corporate-buyback',
-    imageKey: 'corporateBuyback',
     seoTitle: 'Corporate Laptop Buyback Chennai – Bulk Used Laptop Buyers | KrishNex',
     seoDescription:
       'Sell corporate laptops in bulk in Chennai. Transparent evaluation, competitive buyback quotations, and scheduled office collection subject to assessment.',
@@ -465,7 +455,6 @@ export const RENTAL_AND_BUYBACK_SERVICES: ServicePageData[] = [
     title: 'Bulk Desktop Purchase',
     shortTitle: 'Bulk Desktops',
     divisionId: 'corporate-buyback',
-    imageKey: 'corporateBuyback',
     seoTitle: 'Bulk Desktop Computer Buyers in Chennai | KrishNex Technologies',
     seoDescription:
       'Sell used office desktops, workstations, and monitors in bulk across Chennai. Transparent inspection and scheduled clearance.',
@@ -516,7 +505,6 @@ export const RENTAL_AND_BUYBACK_SERVICES: ServicePageData[] = [
     title: 'Used MacBook Bulk Purchase',
     shortTitle: 'MacBook Buyback',
     divisionId: 'corporate-buyback',
-    imageKey: 'heroSuite',
     seoTitle: 'Used MacBook Bulk Buyers in Chennai | KrishNex Technologies',
     seoDescription:
       'Bulk buyback of corporate MacBook Air and MacBook Pro fleets in Chennai. Fair model-based assessment and direct WhatsApp quotes.',
@@ -567,7 +555,6 @@ export const RENTAL_AND_BUYBACK_SERVICES: ServicePageData[] = [
     title: 'Used Server Buyback',
     shortTitle: 'Server Buyback',
     divisionId: 'corporate-buyback',
-    imageKey: 'officeNetworking',
     seoTitle: 'Used Server Buyback & Decommission Buyers Chennai | KrishNex',
     seoDescription:
       'Sell used rack servers, tower servers, ECC server RAM, and enterprise storage drives in Chennai. Direct technical evaluation.',
@@ -618,7 +605,6 @@ export const RENTAL_AND_BUYBACK_SERVICES: ServicePageData[] = [
     title: 'Corporate IT Asset Disposal and Procurement',
     shortTitle: 'IT Asset Disposal',
     divisionId: 'corporate-buyback',
-    imageKey: 'corporateBuyback',
     seoTitle: 'Corporate IT Asset Disposal & Procurement Chennai | KrishNex',
     seoDescription:
       'Structured office IT asset clearance, buyback liquidation, and hardware procurement coordination in Chennai.',

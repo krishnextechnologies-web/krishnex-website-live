@@ -22,52 +22,54 @@ export function AboutPage() {
         ]}
       />
 
-      <section className="sky-hero-surface text-white py-12 lg:py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section className="sky-hero-surface text-white relative w-full max-w-full overflow-x-clip py-12 sm:py-16 lg:py-20">
+        <div className="hero-grid-overlay pointer-events-none absolute inset-0" aria-hidden="true" />
+        <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
           <Breadcrumbs light items={[{ label: 'Home', to: '/' }, { label: 'About Us' }]} />
 
-          <div className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
-            <div className="lg:col-span-6 flex flex-col justify-center">
-              <p className="text-xs font-bold text-[#7DD3FC] mb-2">About Us · Chennai</p>
-              <h1 className="font-display font-extrabold tracking-tight text-white text-[clamp(2rem,3.5vw,3rem)] leading-[1.1]">
+          <div className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
+            <div className="lg:col-span-6 min-w-0 flex flex-col justify-center">
+              <p className="text-xs font-medium tracking-wide text-[#7DD3FC] mb-3">
+                About Us · Chennai
+              </p>
+              <h1 className="font-display font-bold tracking-[-0.03em] text-white text-[clamp(1.75rem,4.5vw,3.15rem)] leading-[1.08]">
                 One Dependable IT Hardware Partner in West Mambalam
               </h1>
-              <p className="mt-4 text-[16px] leading-relaxed text-sky-100/90">
+              <p className="mt-4 text-[15px] sm:text-[16px] leading-relaxed text-slate-300">
                 {COMPANY.name} operates from {COMPANY.addressSingleLine}, helping Chennai
                 businesses, startups, institutes, and individual users source, rent, upgrade,
                 maintain, and liquidate computing hardware with clarity.
               </p>
-              <p className="mt-4 text-[15px] leading-relaxed text-sky-100/85">
-                Rather than publishing artificial online discounts, invented review scores, or
-                stale stock counts, every enquiry is handled directly against real hardware
-                availability and practical technical assessment through WhatsApp and phone.
+              <p className="mt-4 text-[15px] leading-relaxed text-slate-400">
+                Every enquiry is handled directly against real hardware availability and practical
+                technical assessment through WhatsApp and phone.
               </p>
-              <div className="mt-8 flex flex-wrap gap-3">
+              <div className="mt-8 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
                 <a
                   href={buildWhatsAppUrl(WHATSAPP_MESSAGES.general)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-lg btn-whatsapp px-6 py-3 text-sm font-bold text-white transition-all hover:-translate-y-0.5"
+                  className="inline-flex w-full sm:w-auto justify-center items-center gap-2 rounded-full btn-sky-primary px-6 py-3 text-sm font-semibold text-white hover:-translate-y-0.5 text-center"
                 >
-                  <MessageCircle className="w-4 h-4" />
+                  <MessageCircle className="w-4 h-4 shrink-0" />
                   Connect on WhatsApp
                 </a>
                 <Link
                   to="/contact"
-                  className="inline-flex items-center gap-2 rounded-lg btn-amber-cta px-5 py-3 text-sm font-extrabold text-[#0B1F3A] transition-all hover:-translate-y-0.5"
+                  className="inline-flex w-full sm:w-auto justify-center items-center gap-2 rounded-full btn-glass px-6 py-3 text-sm font-semibold text-white hover:-translate-y-0.5 text-center"
                 >
                   Visit &amp; Contact
                 </Link>
               </div>
             </div>
 
-            <div className="lg:col-span-6">
-              <div className="h-full rounded-2xl p-1.5 bg-gradient-to-br from-[#38BDF8]/80 via-[#06B6D4]/50 to-[#FBBF24]/50 shadow-2xl">
+            <div className="lg:col-span-6 min-w-0">
+              <div className="h-full max-w-full rounded-[22px] p-1.5 bg-white/[0.04] border border-white/[0.14] shadow-[0_32px_90px_-20px_rgba(14,165,233,0.28)]">
                 <ImageFrame
-                  imageKey="heroSuite"
+                  imageKey="hardwareLineup"
                   loading="eager"
-                  alt="KrishNex Technologies IT hardware range including laptops, MacBooks, desktops, tiny PCs, and servers"
-                  className="w-full h-72 sm:h-96 lg:h-full rounded-[13px]"
+                  alt="Business ultrabook, MacBook, compact mini PC, ultrawide monitor, and 1U rack server displayed by KrishNex Technologies"
+                  className="w-full h-64 sm:h-96 lg:h-full rounded-[16px]"
                 />
               </div>
             </div>
@@ -75,10 +77,10 @@ export function AboutPage() {
         </div>
       </section>
 
-      <section className="sky-soft-surface py-16 border-b border-[#BAE6FD]">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl mb-10">
-            <h2 className="font-display text-3xl font-bold text-[#0B1F3A]">
+      <section className="sky-soft-surface w-full max-w-full overflow-x-clip py-14 sm:py-16 border-b border-[#BAE6FD]">
+        <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="max-w-2xl mb-10 min-w-0">
+            <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#0B1F3A]">
               Our Six Operating Divisions
             </h2>
             <p className="mt-2 text-sm text-[#4A5D7A]">
@@ -87,12 +89,12 @@ export function AboutPage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
             {DIVISIONS.map((div) => (
               <Link
                 key={div.id}
                 to={div.path}
-                className="group rounded-xl bg-white border border-[#DDE7F2] p-6 hover:border-[#38BDF8] transition-all"
+                className="group min-w-0 rounded-xl bg-white border border-[#DDE7F2] p-5 sm:p-6 hover:border-[#38BDF8] transition-all"
               >
                 <span className="font-mono text-xs text-[#0284C7]">{div.index}.</span>
                 <h3 className="mt-1.5 font-display text-lg font-bold text-[#0B1F3A] group-hover:text-[#0284C7]">
@@ -101,7 +103,7 @@ export function AboutPage() {
                 <p className="mt-2 text-sm text-[#4A5D7A] leading-relaxed">{div.summary}</p>
                 <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#0284C7]">
                   Explore division
-                  <ArrowRight className="w-3.5 h-3.5" />
+                  <ArrowRight className="w-3.5 h-3.5 shrink-0" />
                 </span>
               </Link>
             ))}
@@ -109,13 +111,13 @@ export function AboutPage() {
         </div>
       </section>
 
-      <section className="bg-white py-16">
-        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+      <section className="bg-white w-full max-w-full overflow-x-clip py-14 sm:py-16">
+        <div className="mx-auto w-full max-w-4xl px-4 sm:px-6 lg:px-8">
           <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#0B1F3A]">
             How We Work With You
           </h2>
           <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-8 border-t border-[#DDE7F2] pt-8">
-            <div>
+            <div className="min-w-0">
               <span className="font-mono text-xs text-[#0284C7]">Step 01</span>
               <h3 className="mt-2 font-display text-base font-bold text-[#0B1F3A]">
                 Share Your Need

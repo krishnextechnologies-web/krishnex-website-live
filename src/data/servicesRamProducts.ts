@@ -7,7 +7,6 @@ export const RAM_AND_PRODUCT_SERVICES: ServicePageData[] = [
     title: 'DDR4 RAM Buying and Selling',
     shortTitle: 'DDR4 RAM',
     divisionId: 'ram-storage',
-    imageKey: 'ramStorage',
     seoTitle: 'DDR4 RAM Buyers & Sellers in Chennai – Desktop, Laptop & Server | KrishNex',
     seoDescription:
       'Buy and sell DDR4 desktop, laptop, and server RAM modules in Chennai. Single sticks and corporate bulk lots with direct WhatsApp quotes.',
@@ -62,7 +61,6 @@ export const RAM_AND_PRODUCT_SERVICES: ServicePageData[] = [
     title: 'DDR5 RAM Buying and Selling',
     shortTitle: 'DDR5 RAM',
     divisionId: 'ram-storage',
-    imageKey: 'ramStorage',
     seoTitle: 'DDR5 RAM Buyers & Sellers in Chennai – Next-Gen Memory | KrishNex',
     seoDescription:
       'Buy and sell DDR5 desktop, laptop, and server RAM modules in Chennai. Enquire on WhatsApp for 4800MHz–5600MHz+ stock and bulk quotes.',
@@ -113,7 +111,6 @@ export const RAM_AND_PRODUCT_SERVICES: ServicePageData[] = [
     title: 'Laptop RAM',
     shortTitle: 'Laptop RAM',
     divisionId: 'ram-storage',
-    imageKey: 'ramStorage',
     seoTitle: 'Laptop RAM (DDR4 & DDR5 SO-DIMM) in Chennai | KrishNex Technologies',
     seoDescription:
       'Buy, sell, or upgrade DDR4 and DDR5 laptop RAM (SO-DIMM) in Chennai. Compatibility checks and installation guidance in West Mambalam.',
@@ -163,7 +160,6 @@ export const RAM_AND_PRODUCT_SERVICES: ServicePageData[] = [
     title: 'Desktop RAM',
     shortTitle: 'Desktop RAM',
     divisionId: 'ram-storage',
-    imageKey: 'ramStorage',
     seoTitle: 'Desktop RAM (DDR4 & DDR5 UDIMM) Buyers & Sellers Chennai | KrishNex',
     seoDescription:
       'Buy and sell DDR4 and DDR5 desktop RAM (UDIMM) in Chennai. Single upgrades, dual-channel kits, and bulk corporate desktop memory lots.',
@@ -214,7 +210,6 @@ export const RAM_AND_PRODUCT_SERVICES: ServicePageData[] = [
     title: 'Server RAM',
     shortTitle: 'Server RAM',
     divisionId: 'ram-storage',
-    imageKey: 'ramStorage',
     seoTitle: 'Server RAM Buyers & Sellers Chennai – ECC & RDIMM DDR4/DDR5 | KrishNex',
     seoDescription:
       'Buy and sell DDR4 & DDR5 ECC/RDIMM server RAM in Chennai. Enterprise memory sourcing and decommissioned server lot buyback.',
@@ -265,7 +260,6 @@ export const RAM_AND_PRODUCT_SERVICES: ServicePageData[] = [
     title: 'NVMe SSD',
     shortTitle: 'NVMe SSD',
     divisionId: 'ram-storage',
-    imageKey: 'ramStorage',
     seoTitle: 'NVMe M.2 SSD Buyers & Sellers in Chennai | KrishNex Technologies',
     seoDescription:
       'Buy and sell PCIe Gen3 & Gen4 NVMe M.2 SSDs (256GB–2TB) in Chennai. Fast upgrade options for laptops, desktops, and workstations.',
@@ -320,7 +314,6 @@ export const RAM_AND_PRODUCT_SERVICES: ServicePageData[] = [
     title: 'SATA SSD',
     shortTitle: 'SATA SSD',
     divisionId: 'ram-storage',
-    imageKey: 'ramStorage',
     seoTitle: 'SATA SSD Buyers & Sellers in Chennai – 2.5" Upgrade Drives | KrishNex',
     seoDescription:
       'Reliable 2.5-inch SATA SSDs in Chennai for revitalizing older laptops and desktops. Buy or sell single and bulk drives via WhatsApp.',
@@ -371,7 +364,6 @@ export const RAM_AND_PRODUCT_SERVICES: ServicePageData[] = [
     title: 'Internal and External Hard Disks',
     shortTitle: 'Hard Disks (HDD)',
     divisionId: 'ram-storage',
-    imageKey: 'ramStorage',
     seoTitle: 'Internal, External & Enterprise Hard Disk Buyers/Sellers Chennai | KrishNex',
     seoDescription:
       'Buy and sell 3.5" desktop HDDs, 2.5" laptop HDDs, portable external drives, and enterprise storage drives in Chennai.',
@@ -424,7 +416,6 @@ export const RAM_AND_PRODUCT_SERVICES: ServicePageData[] = [
     title: 'Used Laptop Sales',
     shortTitle: 'Used Laptops',
     divisionId: 'used-computers',
-    imageKey: 'rentalFleet',
     seoTitle: 'Used Laptop Sales in Chennai – Inspected Business Laptops | KrishNex',
     seoDescription:
       'Buy inspected used business laptops in Chennai. Direct WhatsApp enquiries for real-time availability, specs, warranty terms, and pricing.',
@@ -479,7 +470,6 @@ export const RAM_AND_PRODUCT_SERVICES: ServicePageData[] = [
     title: 'Used Desktop Sales',
     shortTitle: 'Used Desktops',
     divisionId: 'used-computers',
-    imageKey: 'corporateBuyback',
     seoTitle: 'Used Desktop Sales in Chennai – Office PCs & Tiny PCs | KrishNex',
     seoDescription:
       'Pre-owned office desktops, tower PCs, and compact Tiny PCs in Chennai. Check live specs, bulk availability, and pricing on WhatsApp.',
@@ -534,7 +524,6 @@ export const RAM_AND_PRODUCT_SERVICES: ServicePageData[] = [
     title: 'Used MacBook Sales',
     shortTitle: 'Used MacBooks',
     divisionId: 'used-computers',
-    imageKey: 'heroSuite',
     seoTitle: 'Used MacBook Sales in Chennai – Pre-Owned Air & Pro | KrishNex',
     seoDescription:
       'Enquire for inspected pre-owned Apple MacBook Air and MacBook Pro laptops in Chennai. Live specs, condition checks, and quotes on WhatsApp.',
@@ -585,7 +574,6 @@ export const RAM_AND_PRODUCT_SERVICES: ServicePageData[] = [
     title: 'Used Server Sales',
     shortTitle: 'Used Servers',
     divisionId: 'used-computers',
-    imageKey: 'officeNetworking',
     seoTitle: 'Used Server Sales in Chennai – Rack & Tower Servers | KrishNex',
     seoDescription:
       'Buy tested pre-owned rack and tower servers in Chennai for offices, ERP hosting, virtualization, and labs. Direct WhatsApp quotes.',
@@ -640,7 +628,6 @@ export const RAM_AND_PRODUCT_SERVICES: ServicePageData[] = [
     title: 'Computer Accessories',
     shortTitle: 'Accessories',
     divisionId: 'used-computers',
-    imageKey: 'officeNetworking',
     seoTitle: 'Computer Accessories & Laptop Chargers in Chennai | KrishNex',
     seoDescription:
       'Essential IT accessories in Chennai including laptop adapters, keyboards, mice, Type-C hubs, cables, and displays. Confirm compatibility via WhatsApp.',

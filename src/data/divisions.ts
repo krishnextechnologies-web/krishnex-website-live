@@ -41,7 +41,7 @@ export const DIVISIONS: Division[] = [
     heroTitle: 'Laptop, Desktop & MacBook Rentals in Chennai',
     heroSubtitle:
       'Deploy dependable business laptops, MacBooks, desktops, and space-saving tiny PCs for short-term projects, new-hire onboarding, classrooms, and corporate events.',
-    imageKey: 'rentalFleet',
+    imageKey: 'corporateRentalDesk',
     summary:
       'Avoid heavy upfront capital expenditure while keeping your workforce equipped with inspected business hardware configured for daily productivity.',
     capabilities: [
@@ -93,7 +93,7 @@ export const DIVISIONS: Division[] = [
     heroTitle: 'Turn Your Unused IT Assets Into Value.',
     heroSubtitle:
       'Structured bulk purchasing for companies upgrading employee fleets, relocating offices, or retiring surplus laptops, desktops, MacBooks, workstations, and servers in Chennai.',
-    imageKey: 'corporateBuyback',
+    imageKey: 'bentoBuybackVault',
     summary:
       'From ten machines to full-floor office clearances, we assess your inventory transparently and issue clear quotations without drawn-out broker chains.',
     capabilities: [
@@ -144,7 +144,7 @@ export const DIVISIONS: Division[] = [
     heroTitle: 'RAM & Storage Trading Across Chennai',
     heroSubtitle:
       'Reliable sourcing and buying of DDR4 and DDR5 memory modules, NVMe M.2 drives, SATA SSDs, and enterprise hard disks for individual upgrades and bulk IT requirements.',
-    imageKey: 'ramStorage',
+    imageKey: 'memoryStorageFlatlay',
     summary:
       'Whether you need matching server RAM for a datacentre rack or want to liquidate surplus desktop memory sticks and drives, we handle both buying and selling directly.',
     capabilities: [
@@ -195,7 +195,7 @@ export const DIVISIONS: Division[] = [
     heroTitle: 'Inspected Pre-Owned IT Hardware for Business & Home',
     heroSubtitle:
       'Explore pre-owned business laptops, desktop systems, MacBooks, refurbished workstations, and enterprise servers. Enquire on WhatsApp for real-time availability and exact specifications.',
-    imageKey: 'heroSuite',
+    imageKey: 'stagingWarehouse',
     summary:
       'Every pre-owned system inquiry is answered against actual current inventory—no outdated price tags or fabricated stock counters.',
     capabilities: [
@@ -246,7 +246,7 @@ export const DIVISIONS: Division[] = [
     heroTitle: 'Precision Laptop, Desktop & MacBook Repair Services',
     heroSubtitle:
       'Systematic troubleshooting, display and battery replacement, motherboard and MacBook logic board diagnostics, hardware upgrades, and software installation in West Mambalam, Chennai.',
-    imageKey: 'macbookRepair',
+    imageKey: 'repairLabBench',
     summary:
       'We diagnose the root hardware or software issue clearly before starting work, helping you choose between repair, component replacement, or a sensible upgrade.',
     capabilities: [
@@ -297,7 +297,7 @@ export const DIVISIONS: Division[] = [
     heroTitle: 'Office Networking, Server Support & IT Infrastructure',
     heroSubtitle:
       'Dependable structured LAN deployment, network fault isolation, server installation, hardware procurement, and annual maintenance contracts (AMC) built for Chennai offices.',
-    imageKey: 'officeNetworking',
+    imageKey: 'networkRackBlue',
     summary:
       'Keep your office connected and maintainable with clean cabling, sensible switch/router layouts, hardware supply, and structured ongoing technical support.',
     capabilities: [

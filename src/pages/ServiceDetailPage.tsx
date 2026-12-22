@@ -2,10 +2,10 @@ import { Link, useParams } from 'react-router-dom';
 import { ArrowRight, Check, MapPin, MessageCircle } from 'lucide-react';
 import { SERVICE_BY_SLUG } from '../data/services';
 import { DIVISION_BY_ID } from '../data/divisions';
-import { buildWhatsAppUrl } from '../config/whatsapp';
+import { buildWhatsAppUrl, formatQuickWhatsAppMessage } from '../config/whatsapp';
 import { SeoHead, buildBreadcrumbSchema, buildFaqSchema } from '../components/SeoHead';
 import { Breadcrumbs } from '../components/Breadcrumbs';
-import { ImageFrame } from '../components/ImageFrame';
+import { ServiceIconGlyph } from '../components/HardwareIcon';
 import { FaqAccordion } from '../components/FaqAccordion';
 import {
   BuybackEnquiryForm,
@@ -72,8 +72,9 @@ export function ServiceDetailPage() {
       />
 
       {/* Hero Banner */}
-      <section className="sky-hero-surface text-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+      <section className="sky-hero-surface text-white relative w-full max-w-full overflow-x-clip">
+        <div className="hero-grid-overlay pointer-events-none absolute inset-0" aria-hidden="true" />
+        <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
           <Breadcrumbs
             light
             items={[
@@ -83,45 +84,61 @@ export function ServiceDetailPage() {
             ]}
           />
 
-          <div className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
-            <div className="lg:col-span-7 flex flex-col justify-center">
-              <p className="text-xs font-bold text-[#7DD3FC] mb-2">
+          <div className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
+            <div className="lg:col-span-7 min-w-0 flex flex-col justify-center">
+              <p className="text-xs font-medium tracking-wide text-[#7DD3FC] mb-3">
                 {division.name} · Chennai
               </p>
-              <h1 className="font-display font-extrabold tracking-tight text-white text-[clamp(2rem,3.4vw,2.85rem)] leading-[1.12]">
+              <h1 className="font-display font-bold tracking-[-0.03em] text-white text-[clamp(1.75rem,4.5vw,3rem)] leading-[1.1]">
                 {service.h1}
               </h1>
-              <p className="mt-4 text-[16px] leading-relaxed text-sky-100/90 max-w-2xl">
+              <p className="mt-4 text-[15px] sm:text-[16px] leading-relaxed text-slate-300 max-w-2xl">
                 {service.heroSubtitle}
               </p>
 
-              <div className="mt-8 flex flex-wrap items-center gap-3">
-                <a
-                  href={buildWhatsAppUrl(service.whatsappPrompt)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-lg btn-whatsapp px-6 py-3 text-sm font-bold text-white transition-all hover:-translate-y-0.5 whitespace-nowrap"
-                >
-                  <MessageCircle className="w-4 h-4" />
-                  Enquire on WhatsApp
-                </a>
+              <div className="mt-8 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
                 <a
                   href="#enquiry-form"
-                  className="inline-flex items-center gap-2 rounded-lg btn-amber-cta px-5 py-3 text-sm font-extrabold text-[#0B1F3A] transition-all hover:-translate-y-0.5 whitespace-nowrap"
+                  className="inline-flex w-full sm:w-auto justify-center items-center gap-2 rounded-full btn-sky-primary px-6 py-3 text-sm font-semibold text-white hover:-translate-y-0.5 sm:whitespace-nowrap text-center"
                 >
                   Fill Enquiry Form
+                </a>
+                <a
+                  href={buildWhatsAppUrl(
+                    formatQuickWhatsAppMessage(service.title, service.whatsappPrompt, [
+                      { label: 'Division', value: division.name },
+                    ])
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex w-full sm:w-auto justify-center items-center gap-2 rounded-full btn-glass px-6 py-3 text-sm font-semibold text-white hover:-translate-y-0.5 sm:whitespace-nowrap text-center"
+                >
+                  <MessageCircle className="w-4 h-4 text-[#34D399] shrink-0" />
+                  Enquire on WhatsApp
                 </a>
               </div>
             </div>
 
-            <div className="lg:col-span-5">
-              <div className="h-full rounded-2xl p-1.5 bg-gradient-to-br from-[#38BDF8]/80 via-[#06B6D4]/50 to-[#FBBF24]/50 shadow-2xl">
-                <ImageFrame
-                  imageKey={service.imageKey}
-                  loading="eager"
-                  alt={service.title}
-                  className="w-full h-64 sm:h-72 lg:h-full rounded-[13px]"
-                />
+            <div className="lg:col-span-5 min-w-0 flex items-center">
+              <div className="w-full rounded-[22px] p-6 sm:p-7 bg-white/[0.06] border border-white/[0.14] space-y-5">
+                <div className="flex items-center justify-between gap-3 pb-4 border-b border-white/10">
+                  <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#38BDF8]/15 border border-[#38BDF8]/30 text-[#7DD3FC]">
+                    <ServiceIconGlyph divisionId={service.divisionId} slug={service.slug} className="w-5 h-5" />
+                  </span>
+                  <span className="font-mono text-xs text-[#7DD3FC] tabular-nums">
+                    Division {division.index}
+                  </span>
+                </div>
+                <dl className="divide-y divide-white/10 text-sm">
+                  {service.serviceNotes.slice(0, 3).map((note) => (
+                    <div key={note.label} className="py-3 first:pt-0 last:pb-0">
+                      <dt className="text-[11px] font-semibold tracking-wide text-[#7DD3FC]">
+                        {note.label}
+                      </dt>
+                      <dd className="mt-1 text-slate-200 leading-snug break-words">{note.detail}</dd>
+                    </div>
+                  ))}
+                </dl>
               </div>
             </div>
           </div>
@@ -129,15 +146,15 @@ export function ServiceDetailPage() {
       </section>
 
       {/* Main Content */}
-      <section className="bg-white py-14 lg:py-20 border-b border-[#DDE7F2]">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
-            <div className="lg:col-span-8 space-y-10">
+      <section className="bg-white w-full max-w-full overflow-x-clip py-12 sm:py-14 lg:py-20 border-b border-[#DDE7F2]">
+        <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+            <div className="lg:col-span-8 min-w-0 space-y-10">
               <div>
                 <h2 className="font-display text-2xl font-bold text-[#0B1F3A]">
                   About This Service
                 </h2>
-                <div className="mt-4 space-y-4 text-[15.5px] leading-relaxed text-[#4A5D7A]">
+                <div className="mt-4 space-y-4 text-[15.5px] leading-relaxed text-[#4A5D7A] break-words">
                   {service.overview.map((para) => (
                     <p key={para.slice(0, 32)}>{para}</p>
                   ))}
@@ -145,31 +162,31 @@ export function ServiceDetailPage() {
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 pt-6 border-t border-[#DDE7F2]">
-                <div>
+                <div className="min-w-0">
                   <h2 className="font-display text-lg font-bold text-[#0B1F3A] mb-3.5">
                     Key Benefits
                   </h2>
                   <ul className="space-y-2.5 text-sm text-[#4A5D7A]">
                     {service.benefits.map((b) => (
-                      <li key={b} className="flex items-start gap-2.5">
+                      <li key={b} className="flex items-start gap-2.5 min-w-0">
                         <Check className="w-4 h-4 text-[#0284C7] shrink-0 mt-0.5" />
-                        <span>{b}</span>
+                        <span className="min-w-0">{b}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
 
-                <div>
+                <div className="min-w-0">
                   <h2 className="font-display text-lg font-bold text-[#0B1F3A] mb-3.5">
                     Who We Serve
                   </h2>
                   <ul className="space-y-2.5 text-sm text-[#4A5D7A]">
                     {service.customerTypes.map((c) => (
-                      <li key={c} className="flex items-start gap-2.5">
-                        <span aria-hidden="true" className="text-[#0284C7] font-bold">
+                      <li key={c} className="flex items-start gap-2.5 min-w-0">
+                        <span aria-hidden="true" className="text-[#0284C7] font-bold shrink-0">
                           ·
                         </span>
-                        <span>{c}</span>
+                        <span className="min-w-0">{c}</span>
                       </li>
                     ))}
                   </ul>
@@ -185,8 +202,8 @@ export function ServiceDetailPage() {
             </div>
 
             {/* Sidebar */}
-            <aside className="lg:col-span-4 space-y-6">
-              <div className="rounded-xl bg-[#F0F9FF] border border-[#DDE7F2] p-6 space-y-4">
+            <aside className="lg:col-span-4 min-w-0 space-y-6">
+              <div className="rounded-xl bg-[#F0F9FF] border border-[#DDE7F2] p-5 sm:p-6 space-y-4">
                 <h2 className="font-display text-base font-bold text-[#0B1F3A]">
                   Service Information
                 </h2>
@@ -194,31 +211,35 @@ export function ServiceDetailPage() {
                   {service.serviceNotes.map((note) => (
                     <div key={note.label} className="py-3 first:pt-0 last:pb-0">
                       <dt className="text-xs font-semibold text-[#0284C7]">{note.label}</dt>
-                      <dd className="mt-1 text-[#172B4D] leading-snug">{note.detail}</dd>
+                      <dd className="mt-1 text-[#172B4D] leading-snug break-words">{note.detail}</dd>
                     </div>
                   ))}
                 </dl>
               </div>
 
-              <div className="rounded-xl border border-[#DDE7F2] p-6 space-y-3">
+              <div className="rounded-xl border border-[#DDE7F2] p-5 sm:p-6 space-y-3">
                 <div className="flex items-center gap-2 text-[#0B1F3A] font-display text-sm font-bold">
-                  <MapPin className="w-4 h-4 text-[#0284C7]" />
+                  <MapPin className="w-4 h-4 text-[#0284C7] shrink-0" />
                   Chennai Service Relevance
                 </div>
-                <p className="text-sm leading-relaxed text-[#4A5D7A]">{service.localityNote}</p>
+                <p className="text-sm leading-relaxed text-[#4A5D7A] break-words">{service.localityNote}</p>
               </div>
 
-              <div className="rounded-xl sky-band-surface text-white p-6 space-y-4 shadow-lg">
-                <h3 className="font-display text-base font-extrabold">Need a quick quote?</h3>
-                <p className="text-xs leading-relaxed text-sky-50">
+              <div className="rounded-2xl sky-band-surface text-white p-6 space-y-4">
+                <h3 className="font-display text-base font-bold">Need a quick quote?</h3>
+                <p className="text-xs leading-relaxed text-slate-300">
                   Message our team directly on WhatsApp to confirm live availability, pricing, and
                   scheduling.
                 </p>
                 <a
-                  href={buildWhatsAppUrl(service.whatsappPrompt)}
+                  href={buildWhatsAppUrl(
+                    formatQuickWhatsAppMessage(service.title, service.whatsappPrompt, [
+                      { label: 'Division', value: division.name },
+                    ])
+                  )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex w-full items-center justify-center gap-2 rounded-lg btn-whatsapp px-4 py-2.5 text-xs font-bold text-white transition-all"
+                  className="flex w-full items-center justify-center gap-2 rounded-full btn-sky-primary px-4 py-2.5 text-xs font-semibold text-white"
                 >
                   <MessageCircle className="w-4 h-4" />
                   Chat on WhatsApp
@@ -230,27 +251,24 @@ export function ServiceDetailPage() {
       </section>
 
       {/* Enquiry Form */}
-      <section id="enquiry-form" className="sky-soft-surface py-16 border-b border-[#BAE6FD]">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-          <div className="rounded-2xl bg-white border border-[#BAE6FD] shadow-[0_14px_38px_-18px_rgba(2,132,199,0.28)] overflow-hidden">
-            <div className="h-1.5 w-full bg-gradient-to-r from-[#0EA5E9] via-[#38BDF8] to-[#2563EB]" />
-            <div className="p-6 sm:p-8">
-              <h2 className="font-display text-2xl font-bold text-[#0B1F3A]">
-                Enquire for {service.shortTitle}
-              </h2>
-              <p className="mt-1.5 mb-6 text-sm text-[#3F5575]">
-                Submit your requirements below to generate a pre-filled WhatsApp enquiry.
-              </p>
-              {renderForm()}
-            </div>
+      <section id="enquiry-form" className="sky-soft-surface w-full max-w-full overflow-x-clip py-16 sm:py-20 border-b border-slate-200/70">
+        <div className="mx-auto w-full max-w-3xl px-4 sm:px-6 lg:px-8">
+          <div className="rounded-3xl bg-white border border-slate-200/75 p-6 sm:p-9 min-w-0">
+            <h2 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-[#050E1D]">
+              Enquire for {service.shortTitle}
+            </h2>
+            <p className="mt-1.5 mb-7 text-sm text-[#52647D]">
+              Submit your requirements below to generate a pre-filled WhatsApp enquiry.
+            </p>
+            {renderForm()}
           </div>
         </div>
       </section>
 
       {/* Related Services */}
       {related.length > 0 && (
-        <section className="bg-white py-14">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <section className="bg-white w-full max-w-full overflow-x-clip py-12 sm:py-14">
+          <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
             <h2 className="font-display text-2xl font-bold text-[#0B1F3A] mb-6">
               Related Services
             </h2>
@@ -259,9 +277,9 @@ export function ServiceDetailPage() {
                 <Link
                   key={item.slug}
                   to={`/services/${item.slug}`}
-                  className="group rounded-xl border border-[#DDE7F2] p-5 transition-all hover:border-[#38BDF8] hover:shadow-sm"
+                  className="group min-w-0 rounded-xl border border-[#DDE7F2] p-5 transition-all hover:border-[#38BDF8] hover:shadow-sm"
                 >
-                  <h3 className="font-display text-sm font-bold text-[#0B1F3A] group-hover:text-[#0284C7]">
+                  <h3 className="font-display text-sm font-bold text-[#0B1F3A] group-hover:text-[#0284C7] break-words">
                     {item.title}
                   </h3>
                   <p className="mt-1.5 text-xs text-[#4A5D7A] line-clamp-2">{item.heroSubtitle}</p>

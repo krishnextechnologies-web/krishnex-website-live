@@ -1,4 +1,3 @@
-import { SiteImageKey } from '../config/company';
 import { DivisionId } from './divisions';
 
 export type CatalogCategory =
@@ -21,7 +20,6 @@ export interface CatalogItem {
   description: string;
   enquiryType: 'Buy' | 'Buy / Sell' | 'Enquire';
   conditionNote: string;
-  imageKey: SiteImageKey;
   whatsappPrompt: string;
   /** Structured metadata prepared for future inventory/cart/checkout expansion */
   skuGroup: string;
@@ -51,7 +49,6 @@ export const CATALOG_ITEMS: CatalogItem[] = [
       'Enterprise-grade notebooks designed for daily office workloads, coding, spreadsheets, and remote work. Enquire for exact models, battery health checks, and current pricing.',
     enquiryType: 'Enquire',
     conditionNote: 'Inspected pre-owned · Confirm availability & warranty on WhatsApp',
-    imageKey: 'rentalFleet',
     skuGroup: 'UL-BIZ',
     whatsappPrompt:
       'Hello, I would like to check availability, configurations, warranty, and pricing for Business-Series Used Laptops in Chennai.',
@@ -67,7 +64,6 @@ export const CATALOG_ITEMS: CatalogItem[] = [
       'Easy-to-carry laptops suited for consultants, students, and travelling professionals who value responsive boot times and reliable keyboards.',
     enquiryType: 'Enquire',
     conditionNote: 'Inspected pre-owned · Live stock shared on enquiry',
-    imageKey: 'heroSuite',
     skuGroup: 'UL-PORT',
     whatsappPrompt:
       'Hello, I am looking for compact/lightweight used laptops in Chennai. Please share available models and quotes.',
@@ -83,7 +79,6 @@ export const CATALOG_ITEMS: CatalogItem[] = [
       'Dependable business desktops suited for billing counters, reception desks, accounting teams, and corporate back offices. Bulk lots available subject to stock.',
     enquiryType: 'Enquire',
     conditionNote: 'Tested pre-owned · Bulk & single unit enquiries welcome',
-    imageKey: 'corporateBuyback',
     skuGroup: 'UD-OFF',
     whatsappPrompt:
       'Hello, please share current availability and pricing for Pre-Owned Office Desktops in Chennai.',
@@ -99,7 +94,6 @@ export const CATALOG_ITEMS: CatalogItem[] = [
       'Space-saving desktop units that mount cleanly behind monitors or sit unobtrusively on crowded workstations, reception desks, and training labs.',
     enquiryType: 'Enquire',
     conditionNote: 'Inspected pre-owned · Ask for processor & RAM configurations',
-    imageKey: 'heroSuite',
     skuGroup: 'UD-TINY',
     whatsappPrompt:
       'Hello, I am interested in compact Tiny PCs / Mini Desktops. Please share available configurations and quotation.',
@@ -115,7 +109,6 @@ export const CATALOG_ITEMS: CatalogItem[] = [
       'Pre-owned MacBook Pro systems checked for display clarity, keyboard response, and charging health. Reach out to confirm exact model year and specifications.',
     enquiryType: 'Enquire',
     conditionNote: 'Inspected pre-owned · Confirm warranty & cycle details',
-    imageKey: 'rentalFleet',
     skuGroup: 'UM-PRO',
     whatsappPrompt:
       'Hello, please share currently available Used MacBook Pro models, specs, condition, and pricing in Chennai.',
@@ -131,7 +124,6 @@ export const CATALOG_ITEMS: CatalogItem[] = [
       'Lightweight Apple laptops ideal for executives, writers, designers, and university learners seeking reliable everyday macOS performance.',
     enquiryType: 'Enquire',
     conditionNote: 'Inspected pre-owned · Enquire for exact stock',
-    imageKey: 'heroSuite',
     skuGroup: 'UM-AIR',
     whatsappPrompt:
       'Hello, I want to enquire about Used MacBook Air availability and prices in Chennai.',
@@ -147,7 +139,6 @@ export const CATALOG_ITEMS: CatalogItem[] = [
       'Enterprise servers suited for internal file sharing, virtualization labs, ERP hosting, and backup environments. Custom memory and drive pairing available on request.',
     enquiryType: 'Enquire',
     conditionNote: 'Tested enterprise hardware · Configuration quote on WhatsApp',
-    imageKey: 'officeNetworking',
     skuGroup: 'US-SRV',
     whatsappPrompt:
       'Hello, I am enquiring about Used Rack/Tower Servers in Chennai. Please share available configurations and quotation.',
@@ -163,7 +154,6 @@ export const CATALOG_ITEMS: CatalogItem[] = [
       'Heavy-duty desktop workstations built for engineering CAD, video editing, 3D modelling, analytics, and multi-VM software development.',
     enquiryType: 'Enquire',
     conditionNote: 'Inspected pre-owned · Custom RAM/SSD pairing available',
-    imageKey: 'corporateBuyback',
     skuGroup: 'UW-PRO',
     whatsappPrompt:
       'Hello, I am interested in Refurbished Workstations for engineering/creative workloads. Please share availability.',
@@ -179,7 +169,6 @@ export const CATALOG_ITEMS: CatalogItem[] = [
       'Desktop DDR4 memory modules for upgrades, replacements, and fleet standardization. We actively buy and sell individual sticks and bulk corporate pulls.',
     enquiryType: 'Buy / Sell',
     conditionNote: 'Buy or sell enquiry · Quote shared per current market',
-    imageKey: 'ramStorage',
     skuGroup: 'RAM-D4-DT',
     whatsappPrompt:
       'Hello, I would like to buy/sell DDR4 Desktop RAM in Chennai. Please share current pricing and process.',
@@ -195,7 +184,6 @@ export const CATALOG_ITEMS: CatalogItem[] = [
       'Upgrade sluggish business notebooks or sell surplus DDR4 laptop RAM modules removed during corporate hardware refreshes.',
     enquiryType: 'Buy / Sell',
     conditionNote: 'Buy or sell enquiry · Compatibility check on WhatsApp',
-    imageKey: 'ramStorage',
     skuGroup: 'RAM-D4-LT',
     whatsappPrompt:
       'Hello, I am interested in buying/selling DDR4 Laptop RAM (SO-DIMM). Please share details.',
@@ -211,7 +199,6 @@ export const CATALOG_ITEMS: CatalogItem[] = [
       'High-bandwidth DDR5 memory for newer Intel and AMD workstations, laptops, and desktop systems. Individual and corporate volume enquiries accepted.',
     enquiryType: 'Buy / Sell',
     conditionNote: 'Buy or sell enquiry · Exact speeds confirmed on request',
-    imageKey: 'ramStorage',
     skuGroup: 'RAM-D5-ALL',
     whatsappPrompt:
       'Hello, I am interested in DDR5 Desktop/Laptop RAM in Chennai. Please contact me with pricing and availability.',
@@ -227,7 +214,6 @@ export const CATALOG_ITEMS: CatalogItem[] = [
       'Error-correcting server memory modules for rack servers and high-reliability workstations. Sell decommissioned datacentre pulls or source matching kits.',
     enquiryType: 'Buy / Sell',
     conditionNote: 'Buy or sell enquiry · Bulk lots welcome',
-    imageKey: 'ramStorage',
     skuGroup: 'RAM-ECC-SRV',
     whatsappPrompt:
       'Hello, I want to buy or sell ECC Server RAM (DDR4/DDR5) in Chennai. Please share evaluation or stock details.',
@@ -243,7 +229,6 @@ export const CATALOG_ITEMS: CatalogItem[] = [
       'Fast NVMe SSDs for rapid OS boot, heavy compilation, and responsive multitasking. Available for individual laptop upgrades and bulk corporate supply.',
     enquiryType: 'Buy / Sell',
     conditionNote: 'Buy or sell enquiry · Ask for exact models available',
-    imageKey: 'ramStorage',
     skuGroup: 'STR-NVME',
     whatsappPrompt:
       'Hello, I am enquiring about NVMe M.2 SSD availability and pricing (or selling surplus drives) in Chennai.',
@@ -259,7 +244,6 @@ export const CATALOG_ITEMS: CatalogItem[] = [
       'Cost-effective upgrade path to breathe fresh responsiveness into older office desktops and laptops still running mechanical hard drives.',
     enquiryType: 'Buy / Sell',
     conditionNote: 'Buy or sell enquiry · Installation service available in West Mambalam',
-    imageKey: 'ramStorage',
     skuGroup: 'STR-SATA',
     whatsappPrompt:
       'Hello, I am interested in 2.5" SATA SSD drives in Chennai. Please share details.',
@@ -275,7 +259,6 @@ export const CATALOG_ITEMS: CatalogItem[] = [
       'High-capacity hard disk drives for backups, CCTV archives, NAS arrays, and server storage bays. Enquire for buying or selling surplus drive inventories.',
     enquiryType: 'Buy / Sell',
     conditionNote: 'Buy or sell enquiry · Capacity & health verified on enquiry',
-    imageKey: 'ramStorage',
     skuGroup: 'STR-HDD',
     whatsappPrompt:
       'Hello, I would like to enquire about internal/external/enterprise hard disks in Chennai.',
@@ -291,7 +274,6 @@ export const CATALOG_ITEMS: CatalogItem[] = [
       'Essential workplace peripherals including laptop chargers, Type-C hubs, wired/wireless keyboards, monitors, patch cables, and display adapters.',
     enquiryType: 'Enquire',
     conditionNote: 'Compatibility verified against your device model',
-    imageKey: 'officeNetworking',
     skuGroup: 'ACC-GEN',
     whatsappPrompt:
       'Hello, I am looking for computer accessories / laptop chargers / peripherals in Chennai. Please assist me.',

@@ -10,24 +10,30 @@ interface BrandLogoProps {
  * otherwise renders a clean geometric SVG monogram matched to the brand palette.
  */
 export function BrandLogo({ variant = 'dark', showWordmark = true }: BrandLogoProps) {
-  const textColor = variant === 'light' ? 'text-white' : 'text-[#0B1F3A]';
-  const markBg = variant === 'light' ? '#FFFFFF' : '#0B1F3A';
-  const primaryBar = variant === 'light' ? '#0B1F3A' : '#FFFFFF';
+  const textColor = variant === 'light' ? 'text-white' : 'text-[#050E1D]';
+  const markBg = variant === 'light' ? '#FFFFFF' : '#050E1D';
+  const primaryBar = variant === 'light' ? '#050E1D' : '#FFFFFF';
 
   if (COMPANY.logoUrl) {
+    if (variant === 'light') {
+      return (
+        <span className="inline-flex max-w-full min-w-0 items-center rounded-xl bg-white px-3 py-1.5 shadow-xs">
+          <img
+            src={COMPANY.logoUrl}
+            alt={COMPANY.name}
+            className="h-8 sm:h-9 w-auto max-w-[175px] sm:max-w-[205px] object-contain"
+          />
+        </span>
+      );
+    }
+
     return (
-      <span className="inline-flex items-center gap-2.5 whitespace-nowrap shrink-0">
+      <span className="inline-flex max-w-full min-w-0 items-center">
         <img
           src={COMPANY.logoUrl}
-          alt={`${COMPANY.name} logo`}
-          className="h-9 w-auto object-contain"
-          referrerPolicy="no-referrer"
+          alt={COMPANY.name}
+          className="h-9 sm:h-10 w-auto max-w-[155px] sm:max-w-[195px] object-contain mix-blend-multiply shrink-0"
         />
-        {showWordmark && (
-          <span className={`font-display text-lg font-bold tracking-tight ${textColor}`}>
-            {COMPANY.name}
-          </span>
-        )}
       </span>
     );
   }

@@ -14,13 +14,13 @@ export function FloatingActions() {
   const scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
 
   return (
-    <div className="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-2.5">
+    <div className="fixed bottom-4 right-3.5 sm:bottom-5 sm:right-5 z-40 flex max-w-[calc(100vw-1.5rem)] flex-col items-end gap-2.5">
       {showTop && (
         <button
           type="button"
           onClick={scrollToTop}
           aria-label="Back to top"
-          className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#0284C7] border border-[#7DD3FC] shadow-md transition-all duration-150 hover:-translate-y-0.5 hover:bg-[#0284C7] hover:text-white cursor-pointer"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#050E1D] border border-slate-200 shadow-lg transition-colors duration-150 hover:bg-[#050E1D] hover:text-white cursor-pointer"
         >
           <ArrowUp className="w-4 h-4" />
         </button>
@@ -31,9 +31,9 @@ export function FloatingActions() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat on WhatsApp with KrishNex Technologies"
-        className="inline-flex h-12 items-center gap-2 rounded-full btn-whatsapp px-5 text-sm font-bold text-white transition-all duration-150 hover:-translate-y-0.5"
+        className="inline-flex h-11 w-11 sm:h-12 sm:w-auto items-center justify-center gap-2 rounded-full btn-whatsapp px-0 sm:px-5 text-sm font-semibold text-white hover:-translate-y-0.5"
       >
-        <MessageCircle className="w-4 h-4 shrink-0" />
+        <MessageCircle className="w-5 h-5 sm:w-4 sm:h-4 shrink-0" />
         <span className="hidden sm:inline whitespace-nowrap">WhatsApp Enquiry</span>
       </a>
     </div>

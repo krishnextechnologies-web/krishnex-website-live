@@ -12,22 +12,22 @@ export function Breadcrumbs({ items, light = false }: { items: BreadcrumbItem[];
   const sep = light ? 'text-slate-500' : 'text-slate-300';
 
   return (
-    <nav aria-label="Breadcrumb" className={`flex flex-wrap items-center gap-2 text-xs ${muted}`}>
+    <nav aria-label="Breadcrumb" className={`flex flex-wrap items-center gap-x-2 gap-y-1 max-w-full min-w-0 text-xs ${muted}`}>
       {items.map((item, idx) => {
         const isLast = idx === items.length - 1;
         return (
-          <span key={`${item.label}-${idx}`} className="inline-flex items-center gap-2">
+          <span key={`${item.label}-${idx}`} className="inline-flex items-center gap-2 min-w-0 max-w-full">
             {idx > 0 && (
-              <span aria-hidden="true" className={sep}>
+              <span aria-hidden="true" className={`${sep} shrink-0`}>
                 /
               </span>
             )}
             {item.to && !isLast ? (
-              <Link to={item.to} className={`transition-colors ${hover}`}>
+              <Link to={item.to} className={`transition-colors break-words ${hover}`}>
                 {item.label}
               </Link>
             ) : (
-              <span className={`font-medium ${current}`}>{item.label}</span>
+              <span className={`font-medium break-words ${current}`}>{item.label}</span>
             )}
           </span>
         );

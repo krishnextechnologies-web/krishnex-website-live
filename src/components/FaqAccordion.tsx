@@ -21,7 +21,9 @@ export function FaqAccordion({ items }: { items: FaqItem[] }) {
               aria-expanded={isOpen}
               className="flex w-full items-center justify-between gap-4 py-5 text-left transition-colors hover:text-[#0284C7] cursor-pointer"
             >
-              <span className="font-display text-base font-semibold text-[#0B1F3A]">{item.question}</span>
+              <span className="flex-1 min-w-0 font-display text-base font-semibold text-[#0B1F3A] break-words">
+                {item.question}
+              </span>
               <ChevronDown
                 className={`w-5 h-5 shrink-0 text-[#4A5D7A] transition-transform duration-200 ${
                   isOpen ? 'rotate-180 text-[#0284C7]' : ''
@@ -29,7 +31,7 @@ export function FaqAccordion({ items }: { items: FaqItem[] }) {
               />
             </button>
             {isOpen && (
-              <div className="pb-5 pr-8 text-[15px] leading-relaxed text-[#4A5D7A]">
+              <div className="pb-5 pr-2 sm:pr-8 text-[15px] leading-relaxed text-[#4A5D7A] break-words">
                 {item.answer}
               </div>
             )}

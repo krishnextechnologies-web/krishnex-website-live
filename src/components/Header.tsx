@@ -32,20 +32,17 @@ export function Header({ onOpenSearch }: HeaderProps) {
 
   return (
     <header
-      className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#BAE6FD] shadow-[0_2px_16px_-8px_rgba(2,132,199,0.22)]"
+      className="sticky top-0 z-40 bg-white/98 border-b border-slate-900/[0.08]"
       onMouseLeave={() => setOpenDropdown(null)}
     >
-      {/* Crisp Sky-Blue Top Accent Bar */}
-      <div className="h-[3px] w-full bg-gradient-to-r from-[#0EA5E9] via-[#38BDF8] to-[#06B6D4]" aria-hidden="true" />
-
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-        <Link to="/" className="shrink-0 whitespace-nowrap" aria-label="KrishNex Technologies Home">
+      <div className="mx-auto flex h-[68px] w-full max-w-7xl min-w-0 items-center justify-between gap-2 sm:gap-4 px-3 sm:px-6 lg:px-8">
+        <Link to="/" className="min-w-0 shrink overflow-hidden" aria-label="KrishNex Technologies Home">
           <BrandLogo variant="dark" />
         </Link>
 
         {/* Desktop Single-Row Navigation */}
-        <nav className="hidden lg:flex items-center gap-5 xl:gap-6 text-[13.5px] font-semibold text-[#0B1F3A]">
-          <Link to="/" className="hover:text-[#0284C7] transition-colors whitespace-nowrap shrink-0">
+        <nav className="hidden lg:flex items-center gap-4 xl:gap-7 text-[13px] font-medium text-[#3B4C63] min-w-0">
+          <Link to="/" className="hover:text-[#050E1D] transition-colors whitespace-nowrap shrink-0">
             Home
           </Link>
 
@@ -59,27 +56,26 @@ export function Header({ onOpenSearch }: HeaderProps) {
                 type="button"
                 onClick={() => setOpenDropdown(openDropdown === item.key ? null : item.key)}
                 className={`inline-flex items-center gap-1 py-5 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                  openDropdown === item.key ? 'text-[#0284C7]' : 'hover:text-[#0284C7]'
+                  openDropdown === item.key ? 'text-[#0284C7]' : 'hover:text-[#050E1D]'
                 }`}
                 aria-expanded={openDropdown === item.key}
               >
                 {item.label}
                 <ChevronDown
                   className={`w-3.5 h-3.5 transition-transform duration-150 ${
-                    openDropdown === item.key ? 'rotate-180 text-[#0284C7]' : 'text-[#0EA5E9]'
+                    openDropdown === item.key ? 'rotate-180 text-[#0284C7]' : 'text-slate-400'
                   }`}
                 />
               </button>
 
               {openDropdown === item.key && (
                 <div
-                  className={`absolute left-1/2 -translate-x-1/2 top-full rounded-xl bg-white border border-[#BAE6FD] shadow-[0_20px_50px_-15px_rgba(2,132,199,0.28)] overflow-hidden ${
-                    item.divisionIds.length > 1 ? 'w-[620px]' : 'w-[310px]'
+                  className={`absolute left-1/2 -translate-x-1/2 top-full max-w-[calc(100vw-2rem)] rounded-2xl bg-white border border-slate-200/80 shadow-[0_24px_60px_-18px_rgba(5,14,29,0.22)] overflow-hidden ${
+                    item.divisionIds.length > 1 ? 'w-[min(640px,calc(100vw-2rem))]' : 'w-[min(320px,calc(100vw-2rem))]'
                   }`}
                 >
-                  <div className="h-1 w-full bg-gradient-to-r from-[#0EA5E9] via-[#38BDF8] to-[#2563EB]" />
                   <div
-                    className={`grid gap-6 p-5 ${
+                    className={`grid gap-6 p-6 ${
                       item.divisionIds.length > 1 ? 'grid-cols-2' : 'grid-cols-1'
                     }`}
                   >
@@ -90,16 +86,16 @@ export function Header({ onOpenSearch }: HeaderProps) {
                         <div key={divId}>
                           <Link
                             to={div.path}
-                            className="block font-display text-sm font-bold text-[#0284C7] hover:text-[#0B1F3A] pb-2 mb-2 border-b border-[#E0F2FE]"
+                            className="block font-display text-xs font-semibold tracking-wide text-[#0284C7] hover:text-[#050E1D] pb-2.5 mb-2 border-b border-slate-100"
                           >
                             {div.name}
                           </Link>
-                          <ul className="space-y-1 max-h-72 overflow-y-auto pr-1">
+                          <ul className="space-y-0.5 max-h-72 overflow-y-auto pr-1">
                             {list.map((svc) => (
                               <li key={svc.slug}>
                                 <Link
                                   to={`/services/${svc.slug}`}
-                                  className="block rounded-md px-2.5 py-1.5 text-[13px] font-medium text-[#3F5575] hover:bg-[#E0F2FE] hover:text-[#0369A1] transition-colors"
+                                  className="block rounded-lg px-2.5 py-1.5 text-[13px] font-medium text-[#3B4C63] hover:bg-[#F4F8FC] hover:text-[#050E1D] transition-colors"
                                 >
                                   {svc.title}
                                 </Link>
@@ -115,24 +111,24 @@ export function Header({ onOpenSearch }: HeaderProps) {
             </div>
           ))}
 
-          <Link to="/products" className="hover:text-[#0284C7] transition-colors whitespace-nowrap shrink-0">
+          <Link to="/products" className="hover:text-[#050E1D] transition-colors whitespace-nowrap shrink-0">
             Products
           </Link>
-          <Link to="/about" className="hover:text-[#0284C7] transition-colors whitespace-nowrap shrink-0">
+          <Link to="/about" className="hover:text-[#050E1D] transition-colors whitespace-nowrap shrink-0">
             About
           </Link>
-          <Link to="/contact" className="hover:text-[#0284C7] transition-colors whitespace-nowrap shrink-0">
+          <Link to="/contact" className="hover:text-[#050E1D] transition-colors whitespace-nowrap shrink-0">
             Contact
           </Link>
         </nav>
 
         {/* Actions */}
-        <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <button
             type="button"
             onClick={onOpenSearch}
             aria-label="Search website"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-[#0B1F3A] bg-[#F0F9FF] hover:bg-[#E0F2FE] hover:text-[#0284C7] transition-colors cursor-pointer"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full text-[#3B4C63] hover:bg-slate-100 hover:text-[#050E1D] transition-colors cursor-pointer"
           >
             <Search className="w-4 h-4" />
           </button>
@@ -141,11 +137,11 @@ export function Header({ onOpenSearch }: HeaderProps) {
             type="button"
             onClick={openDrawer}
             aria-label="Open enquiry list"
-            className="relative inline-flex h-9 w-9 items-center justify-center rounded-lg text-[#0B1F3A] bg-[#F0F9FF] hover:bg-[#E0F2FE] hover:text-[#0284C7] transition-colors cursor-pointer"
+            className="relative inline-flex h-9 w-9 items-center justify-center rounded-full text-[#3B4C63] hover:bg-slate-100 hover:text-[#050E1D] transition-colors cursor-pointer"
           >
             <ShoppingBag className="w-4 h-4" />
             {totalCount > 0 && (
-              <span className="absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#F59E0B] px-1 text-[10px] font-bold text-[#0B1F3A] tabular-nums shadow-sm">
+              <span className="absolute top-0.5 right-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#0EA5E9] px-1 text-[10px] font-bold text-white tabular-nums">
                 {totalCount}
               </span>
             )}
@@ -155,9 +151,9 @@ export function Header({ onOpenSearch }: HeaderProps) {
             href={buildWhatsAppUrl(WHATSAPP_MESSAGES.general)}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden sm:inline-flex items-center gap-1.5 rounded-lg btn-whatsapp px-4 py-2 text-xs font-bold text-white transition-all duration-150 hover:-translate-y-0.5 whitespace-nowrap shrink-0"
+            className="hidden sm:inline-flex items-center gap-1.5 rounded-full btn-midnight px-4 xl:px-5 py-2 text-xs font-semibold text-white whitespace-nowrap shrink-0"
           >
-            <MessageCircle className="w-3.5 h-3.5 shrink-0" />
+            <MessageCircle className="w-3.5 h-3.5 text-[#38BDF8] shrink-0" />
             WhatsApp Quote
           </a>
 
@@ -165,7 +161,7 @@ export function Header({ onOpenSearch }: HeaderProps) {
             type="button"
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
-            className="inline-flex lg:hidden h-10 w-10 items-center justify-center rounded-lg text-[#0B1F3A] bg-[#F0F9FF] hover:bg-[#E0F2FE] cursor-pointer"
+            className="inline-flex lg:hidden h-10 w-10 items-center justify-center rounded-full text-[#050E1D] hover:bg-slate-100 cursor-pointer shrink-0"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -174,7 +170,7 @@ export function Header({ onOpenSearch }: HeaderProps) {
 
       {/* Mobile Navigation Drawer */}
       {mobileOpen && (
-        <div className="lg:hidden fixed inset-x-0 top-[67px] bottom-0 z-40 overflow-y-auto bg-white border-t border-[#BAE6FD] px-5 py-6">
+        <div className="lg:hidden fixed inset-x-0 top-[69px] bottom-0 z-40 w-full max-w-full overflow-x-hidden overflow-y-auto bg-white border-t border-slate-100 px-4 sm:px-5 py-6">
           <div className="space-y-1">
             <Link to="/" className="block py-3 text-base font-bold text-[#0B1F3A] border-b border-[#E0F2FE]">
               Home

@@ -66,17 +66,17 @@ export function GlobalSearchModal({ open, onClose }: GlobalSearchModalProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center bg-[#0B1F3A]/55 backdrop-blur-xs px-4 pt-20 pb-8"
+      className="fixed inset-0 z-50 flex items-start justify-center bg-[#0B1F3A]/55 backdrop-blur-xs px-3 sm:px-4 pt-12 sm:pt-20 pb-6 sm:pb-8 overflow-x-hidden"
       role="dialog"
       aria-modal="true"
       aria-label="Search services and hardware"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-2xl rounded-xl bg-white shadow-2xl border border-[#DDE7F2] overflow-hidden"
+        className="w-full max-w-2xl min-w-0 rounded-xl bg-white shadow-2xl border border-[#DDE7F2] overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center gap-3 px-4 py-3.5 border-b border-[#DDE7F2]">
+        <div className="flex items-center gap-2.5 sm:gap-3 px-3.5 sm:px-4 py-3.5 border-b border-[#DDE7F2]">
           <Search className="w-5 h-5 text-[#4A5D7A] shrink-0" />
           <input
             ref={inputRef}
@@ -84,19 +84,19 @@ export function GlobalSearchModal({ open, onClose }: GlobalSearchModalProps) {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search laptops, rentals, DDR5 RAM, MacBook repair, AMC..."
-            className="w-full bg-transparent text-[15px] text-[#0B1F3A] placeholder:text-[#7A8DA8] focus:outline-none"
+            className="w-full min-w-0 flex-1 bg-transparent text-[15px] text-[#0B1F3A] placeholder:text-[#7A8DA8] focus:outline-none"
           />
           <button
             type="button"
             onClick={onClose}
             aria-label="Close search"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[#4A5D7A] hover:bg-[#F0F9FF] hover:text-[#0B1F3A] cursor-pointer"
+            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[#4A5D7A] hover:bg-[#F0F9FF] hover:text-[#0B1F3A] cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
-        <div className="max-h-[65vh] overflow-y-auto p-5 space-y-6">
+        <div className="max-h-[65vh] overflow-y-auto overflow-x-hidden p-4 sm:p-5 space-y-6">
           {!hasAny && (
             <p className="text-sm text-[#4A5D7A] py-8 text-center">
               No matches found for &ldquo;{query}&rdquo;. Try searching for Laptop Rental, DDR4 RAM,
@@ -136,7 +136,7 @@ export function GlobalSearchModal({ open, onClose }: GlobalSearchModalProps) {
                     onClick={onClose}
                     className="flex items-center justify-between gap-3 py-2.5 text-sm hover:text-[#0284C7] transition-colors"
                   >
-                    <span className="font-medium text-[#0B1F3A]">{s.title}</span>
+                    <span className="font-medium text-[#0B1F3A] min-w-0 break-words">{s.title}</span>
                     <span className="text-xs text-[#4A5D7A] shrink-0">View page</span>
                   </Link>
                 ))}

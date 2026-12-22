@@ -2,10 +2,10 @@ import { useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { MessageCircle, Plus, Search, ShoppingBag } from 'lucide-react';
 import { CATALOG_CATEGORIES, CATALOG_ITEMS, CatalogCategory } from '../data/catalog';
-import { buildWhatsAppUrl } from '../config/whatsapp';
+import { buildWhatsAppUrl, formatQuickWhatsAppMessage } from '../config/whatsapp';
 import { SeoHead, buildBreadcrumbSchema } from '../components/SeoHead';
 import { Breadcrumbs } from '../components/Breadcrumbs';
-import { ImageFrame } from '../components/ImageFrame';
+import { CatalogIconGlyph } from '../components/HardwareIcon';
 import { useEnquiryCart } from '../context/EnquiryCartContext';
 
 export function ProductsPage() {
@@ -53,17 +53,18 @@ export function ProductsPage() {
         ]}
       />
 
-      <section className="sky-hero-surface text-white py-12 lg:py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section className="sky-hero-surface text-white relative w-full max-w-full overflow-x-clip py-12 sm:py-16 lg:py-20">
+        <div className="hero-grid-overlay pointer-events-none absolute inset-0" aria-hidden="true" />
+        <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
           <Breadcrumbs light items={[{ label: 'Home', to: '/' }, { label: 'Products Catalogue' }]} />
           <div className="mt-6 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-            <div className="max-w-2xl">
-              <h1 className="font-display font-extrabold tracking-tight text-white text-[clamp(2rem,3.4vw,2.75rem)] leading-[1.1]">
+            <div className="max-w-2xl min-w-0">
+              <h1 className="font-display font-bold tracking-[-0.03em] text-white text-[clamp(1.75rem,4.5vw,3rem)] leading-[1.1]">
                 Hardware &amp; Components Catalogue
               </h1>
-              <p className="mt-3 text-[15px] leading-relaxed text-sky-100/90">
-                All enquiries are answered against live Chennai stock via WhatsApp. We do not
-                publish fake prices, inventory counts, or simulated online checkouts.
+              <p className="mt-3 text-[15px] leading-relaxed text-slate-300">
+                All enquiries are answered against live Chennai stock via WhatsApp. No fabricated
+                prices, inventory counts, or simulated online checkouts.
               </p>
             </div>
 
@@ -71,9 +72,9 @@ export function ProductsPage() {
               <button
                 type="button"
                 onClick={openDrawer}
-                className="inline-flex items-center gap-2 rounded-lg btn-amber-cta px-5 py-2.5 text-sm font-extrabold text-[#0B1F3A] cursor-pointer whitespace-nowrap shrink-0"
+                className="inline-flex w-full sm:w-auto justify-center items-center gap-2 rounded-full btn-sky-primary px-6 py-2.5 text-sm font-semibold text-white cursor-pointer sm:whitespace-nowrap shrink-0 text-center"
               >
-                <ShoppingBag className="w-4 h-4" />
+                <ShoppingBag className="w-4 h-4 shrink-0" />
                 View Enquiry List ({totalCount})
               </button>
             )}
@@ -81,18 +82,18 @@ export function ProductsPage() {
         </div>
       </section>
 
-      <section className="bg-white py-12 lg:py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section className="bg-white w-full max-w-full overflow-x-clip py-12 sm:py-16">
+        <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
           {/* Search + Category Filter */}
-          <div className="space-y-5 pb-8 border-b border-[#DDE7F2]">
-            <div className="relative max-w-md">
-              <Search className="w-4 h-4 text-[#4A5D7A] absolute left-3.5 top-1/2 -translate-y-1/2" />
+          <div className="space-y-5 pb-8 border-b border-slate-200/75">
+            <div className="relative w-full max-w-md">
+              <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 type="search"
                 value={query}
                 onChange={(e) => handleQueryChange(e.target.value)}
                 placeholder="Search by device, DDR4, DDR5, NVMe, MacBook..."
-                className="w-full rounded-lg border border-[#CFDCEB] bg-white pl-10 pr-4 py-2.5 text-sm text-[#0B1F3A] placeholder:text-[#7A8DA8] focus:border-[#0284C7] focus:outline-none"
+                className="w-full rounded-full border border-slate-200 bg-[#F4F8FC] pl-10 pr-4 py-2.5 text-sm text-[#050E1D] placeholder:text-slate-400 focus:bg-white focus:border-[#0EA5E9] focus:ring-4 focus:ring-[#38BDF8]/15 focus:outline-none transition-all"
               />
             </div>
 
@@ -104,10 +105,10 @@ export function ProductsPage() {
                     key={cat}
                     type="button"
                     onClick={() => setCategory(cat)}
-                    className={`rounded-lg px-3.5 py-2 text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
+                    className={`rounded-full px-4 py-2 text-xs font-semibold transition-all cursor-pointer max-w-full text-left sm:whitespace-nowrap ${
                       active
-                        ? 'btn-sky-primary text-white'
-                        : 'bg-[#E0F2FE] text-[#0369A1] hover:bg-[#BAE6FD]'
+                        ? 'bg-[#050E1D] text-white'
+                        : 'bg-[#F4F8FC] text-[#3B4C63] border border-slate-200/75 hover:border-[#0EA5E9] hover:text-[#050E1D]'
                     }`}
                   >
                     {cat}
@@ -147,23 +148,27 @@ export function ProductsPage() {
               {filtered.map((item) => (
                 <article
                   key={item.id}
-                  className="flex flex-col rounded-xl bg-white border border-[#DDE7F2] overflow-hidden transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md"
+                  className="group flex flex-col min-w-0 rounded-2xl bg-white border border-slate-200/75 p-5 sm:p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#38BDF8] hover:shadow-[0_18px_40px_-20px_rgba(14,165,233,0.28)]"
                 >
-                  <ImageFrame
-                    imageKey={item.imageKey}
-                    alt={item.name}
-                    className="aspect-[4/3] border-b border-[#EEF3F8]"
-                  />
-                  <div className="flex flex-1 flex-col p-6">
-                    <div className="flex items-center justify-between gap-2 text-xs text-[#4A5D7A]">
-                      <span>{item.category}</span>
-                      <span aria-hidden="true">·</span>
-                      <span className="font-medium text-[#0284C7]">{item.enquiryType}</span>
+                  <div className="flex items-start justify-between gap-3 mb-5 pb-4 border-b border-slate-100">
+                    <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#F0F9FF] text-[#0284C7] border border-[#BAE6FD]/70 transition-colors group-hover:bg-[#050E1D] group-hover:text-[#38BDF8] group-hover:border-[#050E1D]">
+                      <CatalogIconGlyph category={item.category} slug={item.slug} className="w-5 h-5" />
+                    </span>
+                    <div className="text-right min-w-0">
+                      <span className="block font-mono text-[10px] font-medium tracking-wide text-[#64748B]">
+                        {item.skuGroup}
+                      </span>
+                      <span className="mt-1 inline-block text-[11px] font-semibold text-[#0284C7]">
+                        {item.enquiryType}
+                      </span>
                     </div>
-                    <h2 className="mt-1.5 font-display text-lg font-bold text-[#0B1F3A]">
+                  </div>
+                  <div className="flex flex-1 flex-col min-w-0">
+                    <span className="text-xs font-medium text-[#52647D]">{item.category}</span>
+                    <h2 className="mt-1 font-display text-lg font-bold text-[#050E1D] break-words group-hover:text-[#0284C7] transition-colors">
                       {item.name}
                     </h2>
-                    <p className="mt-1 text-xs font-mono text-[#4A5D7A]">{item.shortSpec}</p>
+                    <p className="mt-1 text-xs font-mono text-[#4A5D7A] break-words">{item.shortSpec}</p>
                     <p className="mt-3 text-sm leading-relaxed text-[#4A5D7A] flex-1">
                       {item.description}
                     </p>
@@ -171,23 +176,29 @@ export function ProductsPage() {
                       {item.conditionNote}
                     </p>
 
-                    <div className="mt-4 flex items-center gap-2.5">
+                    <div className="mt-4 flex flex-wrap sm:flex-nowrap items-center gap-2">
                       <a
-                        href={buildWhatsAppUrl(item.whatsappPrompt)}
+                        href={buildWhatsAppUrl(
+                          formatQuickWhatsAppMessage(item.name, item.whatsappPrompt, [
+                            { label: 'Category', value: item.category },
+                            { label: 'Code', value: item.skuGroup },
+                            { label: 'Enquiry Type', value: item.enquiryType },
+                          ])
+                        )}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-lg btn-whatsapp px-3.5 py-2.5 text-xs font-bold text-white transition-all whitespace-nowrap"
+                        className="w-full sm:w-auto sm:flex-1 inline-flex items-center justify-center gap-1.5 rounded-full btn-midnight px-3.5 py-2.5 text-xs font-semibold text-white sm:whitespace-nowrap text-center"
                       >
-                        <MessageCircle className="w-3.5 h-3.5" />
+                        <MessageCircle className="w-3.5 h-3.5 text-[#38BDF8] shrink-0" />
                         Enquire on WhatsApp
                       </a>
                       <button
                         type="button"
                         onClick={() => addItem(item)}
                         aria-label={`Add ${item.name} to enquiry list`}
-                        className="inline-flex items-center justify-center gap-1 rounded-lg bg-[#E0F2FE] border border-[#7DD3FC] px-3 py-2.5 text-xs font-bold text-[#0369A1] hover:bg-[#0284C7] hover:text-white transition-colors cursor-pointer whitespace-nowrap"
+                        className="w-full sm:w-auto inline-flex items-center justify-center gap-1 rounded-full bg-[#F4F8FC] border border-slate-200 px-3.5 py-2.5 text-xs font-semibold text-[#050E1D] hover:border-[#0EA5E9] hover:text-[#0284C7] transition-colors cursor-pointer whitespace-nowrap shrink-0"
                       >
-                        <Plus className="w-3.5 h-3.5" />
+                        <Plus className="w-3.5 h-3.5 shrink-0" />
                         Add
                       </button>
                     </div>

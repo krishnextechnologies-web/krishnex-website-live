@@ -7,7 +7,6 @@ export const REPAIR_AND_NETWORKING_SERVICES: ServicePageData[] = [
     title: 'Laptop Repair in Chennai',
     shortTitle: 'Laptop Repair',
     divisionId: 'repairs',
-    imageKey: 'macbookRepair',
     seoTitle: 'Laptop Repair in West Mambalam, Chennai | KrishNex Technologies',
     seoDescription:
       'Reliable laptop repair in Chennai for power issues, broken screens, weak batteries, keyboard faults, overheating, and motherboard diagnostics.',
@@ -61,7 +60,6 @@ export const REPAIR_AND_NETWORKING_SERVICES: ServicePageData[] = [
     title: 'Desktop Repair in Chennai',
     shortTitle: 'Desktop Repair',
     divisionId: 'repairs',
-    imageKey: 'macbookRepair',
     seoTitle: 'Desktop Repair in Chennai – Power, Board & Boot Issues | KrishNex',
     seoDescription:
       'Professional desktop PC repair in Chennai covering SMPS faults, no-display issues, motherboard repairs, RAM/SSD upgrades, and OS fixes.',
@@ -110,7 +108,6 @@ export const REPAIR_AND_NETWORKING_SERVICES: ServicePageData[] = [
     title: 'MacBook Repair in Chennai',
     shortTitle: 'MacBook Repair',
     divisionId: 'repairs',
-    imageKey: 'macbookRepair',
     seoTitle: 'MacBook Repair in Chennai – Air & Pro Specialists | KrishNex',
     seoDescription:
       'Expert MacBook Air and MacBook Pro repair in West Mambalam, Chennai. Screen replacement, logic board repair, battery swaps, and diagnostics.',
@@ -160,7 +157,6 @@ export const REPAIR_AND_NETWORKING_SERVICES: ServicePageData[] = [
     title: 'MacBook Screen Replacement',
     shortTitle: 'MacBook Screen',
     divisionId: 'repairs',
-    imageKey: 'macbookRepair',
     seoTitle: 'MacBook Screen Replacement in Chennai – Air & Pro Displays | KrishNex',
     seoDescription:
       'Cracked or flickering MacBook screen replacement in Chennai. Model-specific display verification and transparent quotes via WhatsApp.',
@@ -209,7 +205,6 @@ export const REPAIR_AND_NETWORKING_SERVICES: ServicePageData[] = [
     title: 'Laptop Screen Replacement',
     shortTitle: 'Laptop Screen',
     divisionId: 'repairs',
-    imageKey: 'macbookRepair',
     seoTitle: 'Laptop Screen Replacement in Chennai – FHD, IPS & Touch | KrishNex',
     seoDescription:
       'Fast laptop screen replacement in Chennai for cracked, flickering, dead-pixel, or dim LED/IPS/touch displays. Check compatibility on WhatsApp.',
@@ -258,7 +253,6 @@ export const REPAIR_AND_NETWORKING_SERVICES: ServicePageData[] = [
     title: 'Laptop Motherboard Repair',
     shortTitle: 'Motherboard Repair',
     divisionId: 'repairs',
-    imageKey: 'macbookRepair',
     seoTitle: 'Laptop Motherboard Repair in Chennai – Chip-Level Diagnostics | KrishNex',
     seoDescription:
       'Component-level laptop motherboard repair in Chennai for dead systems, short circuits, charging IC faults, and liquid damage.',
@@ -307,7 +301,6 @@ export const REPAIR_AND_NETWORKING_SERVICES: ServicePageData[] = [
     title: 'MacBook Logic Board Repair',
     shortTitle: 'Logic Board Repair',
     divisionId: 'repairs',
-    imageKey: 'macbookRepair',
     seoTitle: 'MacBook Logic Board Repair in Chennai – Chip-Level Service | KrishNex',
     seoDescription:
       'Precision MacBook logic board diagnostics and component-level repair in Chennai for no-power, charging, USB-C, and liquid-damage issues.',
@@ -356,7 +349,6 @@ export const REPAIR_AND_NETWORKING_SERVICES: ServicePageData[] = [
     title: 'Laptop Battery Replacement',
     shortTitle: 'Battery Replacement',
     divisionId: 'repairs',
-    imageKey: 'macbookRepair',
     seoTitle: 'Laptop & MacBook Battery Replacement in Chennai | KrishNex',
     seoDescription:
       'Replace weak, draining, or swollen laptop and MacBook batteries in Chennai. Safe removal, model matching, and WhatsApp quotes.',
@@ -405,7 +397,6 @@ export const REPAIR_AND_NETWORKING_SERVICES: ServicePageData[] = [
     title: 'Keyboard Replacement',
     shortTitle: 'Keyboard Replacement',
     divisionId: 'repairs',
-    imageKey: 'macbookRepair',
     seoTitle: 'Laptop & MacBook Keyboard Replacement in Chennai | KrishNex',
     seoDescription:
       'Fix unresponsive, sticky, double-typing, or liquid-damaged laptop and MacBook keyboards in Chennai. Check availability on WhatsApp.',
@@ -454,7 +445,6 @@ export const REPAIR_AND_NETWORKING_SERVICES: ServicePageData[] = [
     title: 'RAM and SSD Upgrades',
     shortTitle: 'RAM & SSD Upgrades',
     divisionId: 'repairs',
-    imageKey: 'ramStorage',
     seoTitle: 'Laptop & Desktop RAM and SSD Upgrade Service in Chennai | KrishNex',
     seoDescription:
       'Speed up slow laptops and desktops in Chennai with matched DDR4/DDR5 RAM and NVMe/SATA SSD upgrades. Compatibility checked via WhatsApp.',
@@ -503,7 +493,6 @@ export const REPAIR_AND_NETWORKING_SERVICES: ServicePageData[] = [
     title: 'Software Installation',
     shortTitle: 'Software Setup',
     divisionId: 'repairs',
-    imageKey: 'macbookRepair',
     seoTitle: 'Computer Software Installation & Setup in Chennai | KrishNex',
     seoDescription:
       'Clean software installation, driver configuration, and office workstation setup support in Chennai for licensed business and productivity tools.',
@@ -552,7 +541,6 @@ export const REPAIR_AND_NETWORKING_SERVICES: ServicePageData[] = [
     title: 'Operating System Installation',
     shortTitle: 'OS Installation',
     divisionId: 'repairs',
-    imageKey: 'macbookRepair',
     seoTitle: 'Operating System (Windows / macOS / Linux) Installation Chennai | KrishNex',
     seoDescription:
       'Clean Windows, macOS, and Linux installation with drivers and BIOS configuration in West Mambalam, Chennai.',
@@ -602,7 +590,6 @@ export const REPAIR_AND_NETWORKING_SERVICES: ServicePageData[] = [
     title: 'Computer Troubleshooting',
     shortTitle: 'Troubleshooting',
     divisionId: 'repairs',
-    imageKey: 'macbookRepair',
     seoTitle: 'Computer Troubleshooting & Diagnostics in Chennai | KrishNex',
     seoDescription:
       'Resolve blue screens, random restarts, slowdowns, overheating, Wi-Fi drops, and boot failures in Chennai with methodical diagnostics.',
@@ -653,7 +640,6 @@ export const REPAIR_AND_NETWORKING_SERVICES: ServicePageData[] = [
     title: 'Computer Hardware Sales',
     shortTitle: 'Hardware Sales',
     divisionId: 'networking',
-    imageKey: 'heroSuite',
     seoTitle: 'Computer Hardware Sales in Chennai – Business Systems & Parts | KrishNex',
     seoDescription:
       'Sourcing desktops, laptops, servers, RAM, SSDs, and networking gear in Chennai for offices, teams, and individual buyers.',
@@ -702,7 +688,6 @@ export const REPAIR_AND_NETWORKING_SERVICES: ServicePageData[] = [
     title: 'Computer Hardware Services',
     shortTitle: 'Hardware Services',
     divisionId: 'networking',
-    imageKey: 'macbookRepair',
     seoTitle: 'Computer Hardware Services in Chennai – Maintenance & Upgrades | KrishNex',
     seoDescription:
       'Dependable computer hardware servicing, diagnostics, upgrades, preventive maintenance, and desk support in Chennai.',
@@ -751,7 +736,6 @@ export const REPAIR_AND_NETWORKING_SERVICES: ServicePageData[] = [
     title: 'LAN Network Setup',
     shortTitle: 'LAN Setup',
     divisionId: 'networking',
-    imageKey: 'officeNetworking',
     seoTitle: 'LAN Network Setup in Chennai – Structured Cabling & Racks | KrishNex',
     seoDescription:
       'Structured Cat6 LAN cabling, network rack dressing, switch setup, and patch panel testing for offices, labs, and commercial spaces in Chennai.',
@@ -805,7 +789,6 @@ export const REPAIR_AND_NETWORKING_SERVICES: ServicePageData[] = [
     title: 'Office Networking Solutions',
     shortTitle: 'Office Networking',
     divisionId: 'networking',
-    imageKey: 'officeNetworking',
     seoTitle: 'Office Networking Solutions in Chennai – Wi-Fi, LAN & Switching | KrishNex',
     seoDescription:
       'Complete office networking solutions in Chennai covering wired LAN, business Wi-Fi access points, router setups, and shared resource networks.',
@@ -855,7 +838,6 @@ export const REPAIR_AND_NETWORKING_SERVICES: ServicePageData[] = [
     title: 'Network Troubleshooting',
     shortTitle: 'Network Fixes',
     divisionId: 'networking',
-    imageKey: 'officeNetworking',
     seoTitle: 'Network Troubleshooting Services in Chennai – LAN & Wi-Fi Fixes | KrishNex',
     seoDescription:
       'Diagnose slow office LAN, Wi-Fi drops, IP conflicts, faulty cables, and switch issues in Chennai with structured network troubleshooting.',
@@ -904,7 +886,6 @@ export const REPAIR_AND_NETWORKING_SERVICES: ServicePageData[] = [
     title: 'Server Setup and Support',
     shortTitle: 'Server Support',
     divisionId: 'networking',
-    imageKey: 'officeNetworking',
     seoTitle: 'Server Setup & Support in Chennai – Tower & Rack Servers | KrishNex',
     seoDescription:
       'Practical server installation, rack mounting, RAID configuration, file sharing, and maintenance support for Chennai offices.',
@@ -953,7 +934,6 @@ export const REPAIR_AND_NETWORKING_SERVICES: ServicePageData[] = [
     title: 'IT Infrastructure Support',
     shortTitle: 'IT Infrastructure',
     divisionId: 'networking',
-    imageKey: 'officeNetworking',
     seoTitle: 'IT Infrastructure Support for Businesses in Chennai | KrishNex',
     seoDescription:
       'Consolidate hardware procurement, rentals, networking, servers, upgrades, and desktop support under one Chennai IT infrastructure partner.',
@@ -1002,7 +982,6 @@ export const REPAIR_AND_NETWORKING_SERVICES: ServicePageData[] = [
     title: 'Annual Maintenance Contracts (AMC)',
     shortTitle: 'Computer AMC',
     divisionId: 'networking',
-    imageKey: 'officeNetworking',
     seoTitle: 'Computer AMC Services in Chennai – Office IT Maintenance | KrishNex',
     seoDescription:
       'Tailored Annual Maintenance Contracts (AMC) in Chennai for office desktops, laptops, servers, and LAN networks. Request a custom quote via WhatsApp.',

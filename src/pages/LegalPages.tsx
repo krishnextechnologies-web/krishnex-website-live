@@ -16,13 +16,13 @@ export function PrivacyPolicyPage() {
           ]),
         ]}
       />
-      <section className="bg-white py-14 lg:py-20">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 space-y-8">
+      <section className="bg-white w-full max-w-full overflow-x-clip py-12 sm:py-14 lg:py-20">
+        <div className="mx-auto w-full max-w-3xl px-4 sm:px-6 lg:px-8 space-y-8">
           <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Privacy Policy' }]} />
-          <h1 className="font-display text-3xl sm:text-4xl font-bold text-[#0B1F3A]">
+          <h1 className="font-display text-2xl sm:text-4xl font-bold text-[#0B1F3A]">
             Privacy Policy
           </h1>
-          <div className="space-y-6 text-[15px] leading-relaxed text-[#4A5D7A]">
+          <div className="space-y-6 text-[15px] leading-relaxed text-[#4A5D7A] break-words">
             <p>
               This website for {COMPANY.name} ({COMPANY.addressSingleLine}) is designed primarily
               as an informational catalogue and enquiry gateway. Forms on this website format your
@@ -90,13 +90,13 @@ export function TermsPage() {
           ]),
         ]}
       />
-      <section className="bg-white py-14 lg:py-20">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 space-y-8">
+      <section className="bg-white w-full max-w-full overflow-x-clip py-12 sm:py-14 lg:py-20">
+        <div className="mx-auto w-full max-w-3xl px-4 sm:px-6 lg:px-8 space-y-8">
           <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Terms & Conditions' }]} />
-          <h1 className="font-display text-3xl sm:text-4xl font-bold text-[#0B1F3A]">
+          <h1 className="font-display text-2xl sm:text-4xl font-bold text-[#0B1F3A]">
             Terms &amp; Conditions
           </h1>
-          <div className="space-y-6 text-[15px] leading-relaxed text-[#4A5D7A]">
+          <div className="space-y-6 text-[15px] leading-relaxed text-[#4A5D7A] break-words">
             <p>
               By browsing or submitting enquiries through the {COMPANY.name} website, you
               acknowledge the following general service terms.

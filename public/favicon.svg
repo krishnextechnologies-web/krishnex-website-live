@@ -1,6 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="14" fill="#0B1F3A"/>
-  <path d="M18 16H26V30.5L40.5 16H50L34.5 31.5L51 48H41L26 32.5V48H18V16Z" fill="#FFFFFF"/>
-  <path d="M40.5 16H50L39.2 26.8L34.5 22L40.5 16Z" fill="#38BDF8"/>
-  <rect x="18" y="42" width="8" height="6" fill="#06B6D4"/>
+  <defs>
+    <linearGradient id="kx" x1="20" y1="16" x2="50" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6D12C4" />
+      <stop offset="100%" stop-color="#0B6EF0" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#080C3B" />
+  <path d="M16 17H24V30.5L36.5 17H45L31.5 31.5L46 47H37L24 32.5V47H16V17Z" fill="#FFFFFF" />
+  <path d="M36.5 17H45L35 27.8L30.5 23L36.5 17Z" fill="url(#kx)" />
+  <path d="M47 13L48.6 17.4L53 19L48.6 20.6L47 25L45.4 20.6L41 19L45.4 17.4L47 13Z" fill="#A855F7" />
 </svg>
